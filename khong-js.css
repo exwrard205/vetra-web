@@ -1,0 +1,4 @@
+/* Trình duyệt tắt JavaScript: hiện cả ba thứ tiếng, giấu nút đổi tiếng. */
+html .t:not(#_) { display: block; margin-bottom: 40px; }
+html .cuoi .t:not(#_) { display: flex; margin-bottom: 0; }
+.tieng { display: none; }
