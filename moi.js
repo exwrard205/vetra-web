@@ -13,11 +13,11 @@
     moi('.khong', function (o) { o.parentNode.removeChild(o); });
     moi('.ma', function (o) { o.textContent = ma; });
 
-    // App hiện chỉ nhận địa chỉ vetra://dang-nhap; không kèm gì thì app chỉ mở lên. Không mở được thì trình duyệt quay lại đây.
+    // App nhận vetra://moi?m=<mã> rồi hỏi «Đồng ý». Chưa cài, hay bản cũ chưa có phần kết bạn, thì trình duyệt quay lại đây.
     var dt = /Android/i.test(navigator.userAgent);
     moi('.mo', function (a) {
       if (dt) {
-        a.href = 'intent://dang-nhap#Intent;scheme=vetra;package=' + GOI + ';S.browser_fallback_url='
+        a.href = 'intent://moi?m=' + ma + '#Intent;scheme=vetra;package=' + GOI + ';S.browser_fallback_url='
           + encodeURIComponent(location.origin + DUONG + '&khong-mo=1') + ';end';
       }
       a.addEventListener('click', function (e) {
